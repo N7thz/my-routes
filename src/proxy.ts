@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
-import { auth } from "@/lib/auth";
 
 const LOGIN = "/login";
 
@@ -28,7 +27,14 @@ export async function proxy(request: NextRequest) {
   if (pathname === LOGIN || pathname.startsWith(`${LOGIN}/`)) {
     // Aqui a checagem é completa: com um cookie velho, mandar para "/" faria o
     // layout devolver para o login, num loop.
-    const session = await auth.api.getSession({ headers: request.headers });
+    // Pergunta ao próprio endpoint do better-auth em vez de importar `auth`: assim
+    // o proxy não carrega o Prisma (o bundle do middleware fica pequeno, o que
+    // importa no limite de tamanho do Worker na Cloudflare).
+    if (!getSessionCookie(request)) return NextResponse.next();
+    const res = await fetch(new URL("/api/auth/get-session", request.url), {
+      headers: { cookie: request.headers.get("cookie") ?? "" },
+    }).catch(() => null);
+    const session = res?.ok ? await res.json().catch(() => null) : null;
     return session ? NextResponse.redirect(new URL("/", request.url)) : NextResponse.next();
   }
 

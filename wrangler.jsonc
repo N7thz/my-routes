@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-routes",
+  // worker.ts envolve o worker gerado pelo OpenNext e adiciona o handler da cron.
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  "minify": true,
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "my-routes"
+    }
+  ],
+  // Substitui a Vercel Cron (vercel.json): 09:00 UTC todo dia.
+  "triggers": {
+    "crons": ["0 9 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "lint": "biome lint",
     "postinstall": "prisma generate && node scripts/copy-maplibre-worker.mjs",
     "lint:fix": "biome lint --write",
@@ -30,6 +33,7 @@
     "@hookform/resolvers": "^5.4.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@notionhq/client": "^5.22.0",
+    "@opennextjs/cloudflare": "1.20.19",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@tanstack/query-sync-storage-persister": "^5.101.2",
@@ -44,7 +48,7 @@
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.21.0",
     "maplibre-gl": "^6.18.0",
-    "next": "16.3.6",
+    "next": "16.4.6",
     "next-themes": "^0.4.6",
     "nuqs": "^2.8.9",
     "pg": "^8.22.0",
@@ -68,7 +72,8 @@
     "happy-dom": "^21.0.4",
     "prisma": "^7.8.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.170.0"
   },
   "ignoreScripts": [
     "sharp",

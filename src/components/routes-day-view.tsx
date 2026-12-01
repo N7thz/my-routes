@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { useRoutes, useRouteDays, useMarkStopVisited, useUpdateRoute, useReorderStops } from "@/hooks/use-routes";
@@ -12,7 +13,6 @@ import { ApiError } from "@/lib/api-client";
 import { dayKey, defaultRoutesFrom, shiftDayKey, todayKey } from "@/lib/dates";
 import { signIn } from "@/lib/auth-client";
 import type { RouteStatus } from "@/lib/route-service";
-import { RouteMap } from "@/components/route-map";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -43,6 +43,10 @@ import { RoutePicker } from "@/components/routes/route-picker";
 import { RouteTitle } from "@/components/routes/route-title";
 import { StopsPanel } from "@/components/routes/stops-panel";
 import { UnmatchedEventsSheet } from "@/components/routes/unmatched-events-sheet";
+
+// O mapa (MapLibre) só roda no navegador; carregá-lo só no cliente tira ~1 MB
+// do bundle do servidor (limite de tamanho do Worker na Cloudflare).
+const RouteMap = dynamic(() => import("@/components/route-map").then((m) => m.RouteMap), { ssr: false });
 
 export function RoutesDayView({ userImage }: { userImage?: string | null }) {
   const { data: days = [], isLoading: daysLoading } = useRouteDays();

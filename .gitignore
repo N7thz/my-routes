@@ -63,3 +63,8 @@ next-env.d.ts
 
 # skills linkadas localmente (o conteúdo real fica em .agents/skills)
 /.claude/skills/
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars*

@@ -1,5 +1,8 @@
 generator client {
   provider = "prisma-client"
+  runtime  = "workerd"
+  // Variante menor do query compiler: cabe no limite de 3 MiB do Worker grátis.
+  compilerBuild = "small"
   output   = "../generated"
 }
 

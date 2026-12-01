@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GoogleCalendarView } from "@/components/google-calendar-view";
+import { GoogleCalendarView } from "@/components/google-calendar-view-lazy";
 
 export const metadata: Metadata = {
   title: "Agenda",
