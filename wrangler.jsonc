@@ -10,6 +10,13 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // Conexão com o Postgres do Supabase (config "my-routes-db" na Cloudflare).
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "29abc3b1ff5f4f16b7b286958bff9829"
+    }
+  ],
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
