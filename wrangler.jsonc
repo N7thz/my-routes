@@ -14,7 +14,10 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "29abc3b1ff5f4f16b7b286958bff9829"
+      "id": "29abc3b1ff5f4f16b7b286958bff9829",
+      // Só para `wrangler dev`/deploy do OpenNext (que sobe um proxy local);
+      // em produção vale a config do Hyperdrive acima.
+      "localConnectionString": "postgresql://postgres:postgres@localhost:5432/postgres"
     }
   ],
   "services": [
